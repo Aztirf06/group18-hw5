@@ -21,7 +21,7 @@ bool at_least_two_alive(bool A_alive, bool B_alive, bool C_alive);
 void Aaron_shoots1(bool& B_alive, bool& C_alive);
 void Bob_shoots(bool& A_alive, bool& C_alive);
 void Charlie_shoots(bool& A_alive, bool& B_alive);
-void Aaron_shoots2(bool& B_alive, bool& C_alive);\
+void Aaron_shoots2(bool& B_alive, bool& C_alive);
 
 // Simulation function prototype
 int simulate_duel(int strategy);
@@ -130,32 +130,41 @@ void Aaron_shoots1(bool& B_alive, bool& C_alive)
             cout << "Aaron is shooting at Charlie\n";
         }
 
-        cout << "Aaron is shooting at Charlie\n";
-
         if (rand() % AARON_HIT_ODDS == 0)
         {
             C_alive = false;
-            cout << "Charlie is dead.\n";
+            if (print_shots)
+            {
+                cout << "Charlie is dead.\n";
+            }
         }
         else
-            cout << "Aaron misses.\n";
+            if (print_shots)
+            {
+                cout << "Aaron misses.\n";
+            }
     }
     else if (B_alive)
     {
-         if (print_shots)
+
+        if (print_shots)
         {
             cout << "Aaron is shooting at Bob\n";
         }
 
-        cout << "Aaron is shooting at Bob\n";
-
         if (rand() % AARON_HIT_ODDS == 0)
         {
             B_alive = false;
-            cout << "Bob is dead.\n";
+            if (print_shots)
+            {
+                cout << "Bob is dead.\n";
+            }
         }
         else
-            cout << "Aaron misses.\n";
+            if (print_shots)
+            {
+                cout << "Aaron misses.\n";
+            }
     }
 }
 // Bob shoots at the most accurate living opponent
@@ -168,15 +177,21 @@ void Bob_shoots(bool& A_alive, bool& C_alive)
             cout << "Bob is shooting at Charlie\n";
         }
 
-        cout << "Bob is shooting at Charlie\n";
-
         if (rand() % BOB_HIT_ODDS == 0)
         {
             C_alive = false;
-            cout << "Charlie is dead.\n";
+
+            if (print_shots) 
+            {
+                cout << "Charlie is dead.\n";
+            }
         }
         else
-            cout << "Bob misses.\n";
+            if (print_shots)
+            {
+                cout << "Bob misses.\n";
+            }
+
     }
     else if (A_alive)
     {
@@ -185,15 +200,19 @@ void Bob_shoots(bool& A_alive, bool& C_alive)
             cout << "Bob is shooting at Aaron\n";
         }
 
-        cout << "Bob is shooting at Aaron\n";
-
         if (rand() % BOB_HIT_ODDS == 0)
         {
             A_alive = false;
-            cout << "Aaron is dead.\n";
+            if (print_shots)
+            {
+                cout << "Aaron is dead.\n";
+            }
         }
         else
-            cout << "Bob misses.\n";
+            if (print_shots)
+            {
+                cout << "Bob misses.\n";
+            }
     }
 }
 
@@ -209,7 +228,10 @@ void Charlie_shoots(bool& A_alive, bool& B_alive)
             cout << "Charlie is shooting at Bob\n";
         }
         B_alive = false;
-        cout << "Bob is dead.\n";
+        if (print_shots)
+        {
+            cout << "Bob is dead.\n";
+        }
     }
     else if (A_alive)
     {
@@ -218,7 +240,10 @@ void Charlie_shoots(bool& A_alive, bool& B_alive)
             cout << "Charlie is shooting at Aaron\n";
         }
         A_alive = false;
-        cout << "Aaron is dead.\n";
+        if (print_shots)
+        {
+            cout << "Aaron is dead.\n";
+        }
     }
 }
 
@@ -418,7 +443,7 @@ void test_Aaron_shoots2(void)
     B_alive = true;
     C_alive = false;
     Aaron_shoots2(B_alive, C_alive);
-    assert(B_alive || !B_alive);
+    assert(!C_alive);
     cout << "Case passed ...\n";
 }
 
