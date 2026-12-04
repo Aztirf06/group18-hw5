@@ -18,7 +18,10 @@ bool at_least_two_alive(bool A_alive, bool B_alive, bool C_alive);
 void Aaron_shoots1(bool& B_alive, bool& C_alive);
 void Bob_shoots(bool& A_alive, bool& C_alive);
 void Charlie_shoots(bool& A_alive, bool& B_alive);
-void Aaron_shoots2(bool& B_alive, bool& C_alive);
+void Aaron_shoots2(bool& B_alive, bool& C_alive);\
+
+// Simulation function prototype
+int simulate_duel(int strategy);
 
 // Unit test function prototypes
 void test_at_least_two_alive(void);
@@ -34,11 +37,13 @@ int main()
     srand(time(0));
 
     cout << "*** Welcome to Xiao Qin's Duel Simulator ***\n\n";
-    void test_at_least_two_alive(void);
-    void test_Aaron_shoots1(void);
-    void test_Bob_shoots(void);
-    void test_Charlie_shoots(void);
-    void test_Aaron_shoots2(void);
+    
+    
+    test_at_least_two_alive();
+    test_Aaron_shoots1();
+    test_Bob_shoots();
+    test_Charlie_shoots();
+    test_Aaron_shoots2();
 
     // Strategy 1
     cout << "\nReady to test strategy 1 (run 10000 times):\n";
@@ -117,7 +122,7 @@ void Aaron_shoots1(bool& B_alive, bool& C_alive)
     {
         cout << "Aaron is shooting at Charlie\n";
 
-        if (rand() % 3 == 0)
+        if (rand() % AARON_HIT_ODDS == 0)
         {
             C_alive = false;
             cout << "Charlie is dead.\n";
@@ -129,7 +134,7 @@ void Aaron_shoots1(bool& B_alive, bool& C_alive)
     {
         cout << "Aaron is shooting at Bob\n";
 
-        if (rand() % 3 == 0)
+        if (rand() % AARON_HIT_ODDS == 0)
         {
             B_alive = false;
             cout << "Bob is dead.\n";
@@ -138,7 +143,35 @@ void Aaron_shoots1(bool& B_alive, bool& C_alive)
             cout << "Aaron misses.\n";
     }
 }
-// put bob shoots here
+// Bob shoots at the most accurate living opponent
+void Bob_shoots(bool& A_alive, bool& C_alive)
+{
+    if (C_alive)
+    {
+        cout << "Bob is shooting at Charlie\n";
+
+        if (rand() % BOB_HIT_ODDS == 0)
+        {
+            C_alive = false;
+            cout << "Charlie is dead.\n";
+        }
+        else
+            cout << "Bob misses.\n";
+    }
+    else if (A_alive)
+    {
+        cout << "Bob is shooting at Aaron\n";
+
+        if (rand() % BOB_HIT_ODDS == 0)
+        {
+            A_alive = false;
+            cout << "Aaron is dead.\n";
+        }
+        else
+            cout << "Bob misses.\n";
+    }
+}
+
 
 // 
 // Charlie always hits his target
@@ -209,6 +242,27 @@ int simulate_duel(int strategy)
         return 3;
 }
 
+// Unit test at_least_two_alive
+void test_at_least_two_alive(void)
+{
+    cout << "Unit Testing 1: Function at_least_two_alive()\n";
+
+    cout << "Case 1: Aaron alive, Bob alive, Charlie alive\n";
+    assert(at_least_two_alive(true, true, true) == true);
+    cout << "Case passed ...\n";
+
+    cout << "Case 2: Aaron alive, Bob alive, Charlie dead\n";
+    assert(at_least_two_alive(true, true, false) == true);
+    cout << "Case passed ...\n";
+
+    cout << "Case 3: Aaron dead, Bob dead, Charlie alive\n";
+    assert(at_least_two_alive(false, false, true) == false);
+    cout << "Case passed ...\n";
+
+    cout << "Case 4: Aaron alive, Bob dead, Charlie dead\n";
+    assert(at_least_two_alive(true, false, false) == false);
+    cout << "Case passed ...\n";
+}
 // Unit test Aaron1 (do this for others)
 void test_Aaron_shoots1(void)
 {
@@ -220,7 +274,7 @@ void test_Aaron_shoots1(void)
     B_alive = true;
     C_alive = true;
     Aaron_shoots1(B_alive, C_alive);
-    assert(B_alive && !C_alive || B_alive && C_alive);
+    assert(B_alive);
     cout << "Case passed ...\n";
 
     cout << "Case 2: Bob dead, Charlie alive\n";
@@ -234,7 +288,45 @@ void test_Aaron_shoots1(void)
     B_alive = true;
     C_alive = false;
     Aaron_shoots1(B_alive, C_alive);
-    assert(B_alive || !B_alive);
+    assert(!C_alive);
+    cout << "Case passed ...\n";
+}
+// Unit test Bob
+void test_Bob_shoots(void)
+{
+    cout << "\nUnit Testing 3: Function Bob_shoots()\n";
+
+    bool A_alive;
+    bool C_alive;
+
+    cout << "Case 1: Aaron alive, Charlie alive\n";
+    A_alive = true;
+    C_alive = true;
+
+    Bob_shoots(A_alive, C_alive);
+
+    // Bob targets Charlie, so Aaron must remain alive.
+    assert(A_alive);
+    cout << "Case passed ...\n";
+
+    cout << "Case 2: Aaron alive, Charlie dead\n";
+    A_alive = true;
+    C_alive = false;
+
+    Bob_shoots(A_alive, C_alive);
+
+    // Charlie cannot become alive again.
+    assert(!C_alive);
+    cout << "Case passed ...\n";
+
+    cout << "Case 3: Aaron dead, Charlie alive\n";
+    A_alive = false;
+    C_alive = true;
+
+    Bob_shoots(A_alive, C_alive);
+
+    // Aaron must remain dead.
+    assert(!A_alive);
     cout << "Case passed ...\n";
 }
 
