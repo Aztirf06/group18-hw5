@@ -11,6 +11,9 @@ const int AARON_HIT_ODDS = 3;
 const int BOB_HIT_ODDS = 2;
 const int CHARLIE_HIT_ODDS = 1;
 
+bool print_shots = true;
+
+
 // Function prototypes 
 bool at_least_two_alive(bool A_alive, bool B_alive, bool C_alive);
 
@@ -44,6 +47,8 @@ int main()
     test_Bob_shoots();
     test_Charlie_shoots();
     test_Aaron_shoots2();
+
+    print_shots = false;
 
     // Strategy 1
     cout << "\nReady to test strategy 1 (run 10000 times):\n";
@@ -120,6 +125,11 @@ void Aaron_shoots1(bool& B_alive, bool& C_alive)
 {
     if (C_alive)
     {
+         if (print_shots)
+        {
+            cout << "Aaron is shooting at Charlie\n";
+        }
+
         cout << "Aaron is shooting at Charlie\n";
 
         if (rand() % AARON_HIT_ODDS == 0)
@@ -132,6 +142,11 @@ void Aaron_shoots1(bool& B_alive, bool& C_alive)
     }
     else if (B_alive)
     {
+         if (print_shots)
+        {
+            cout << "Aaron is shooting at Bob\n";
+        }
+
         cout << "Aaron is shooting at Bob\n";
 
         if (rand() % AARON_HIT_ODDS == 0)
@@ -148,6 +163,11 @@ void Bob_shoots(bool& A_alive, bool& C_alive)
 {
     if (C_alive)
     {
+         if (print_shots)
+        {
+            cout << "Bob is shooting at Charlie\n";
+        }
+
         cout << "Bob is shooting at Charlie\n";
 
         if (rand() % BOB_HIT_ODDS == 0)
@@ -160,6 +180,11 @@ void Bob_shoots(bool& A_alive, bool& C_alive)
     }
     else if (A_alive)
     {
+         if (print_shots)
+        {
+            cout << "Bob is shooting at Aaron\n";
+        }
+
         cout << "Bob is shooting at Aaron\n";
 
         if (rand() % BOB_HIT_ODDS == 0)
@@ -179,13 +204,19 @@ void Charlie_shoots(bool& A_alive, bool& B_alive)
 {
     if (B_alive)
     {
-        cout << "Charlie is shooting at Bob\n";
+         if (print_shots)
+        {
+            cout << "Charlie is shooting at Bob\n";
+        }
         B_alive = false;
         cout << "Bob is dead.\n";
     }
     else if (A_alive)
     {
-        cout << "Charlie is shooting at Aaron\n";
+         if (print_shots)
+        {
+            cout << "Charlie is shooting at Aaron\n";
+        }
         A_alive = false;
         cout << "Aaron is dead.\n";
     }
@@ -196,8 +227,11 @@ void Aaron_shoots2(bool& B_alive, bool& C_alive)
 {
     if (B_alive && C_alive)
     {
-        cout << "Aaron intentionally misses his first shot\n";
-        cout << "Both Bob and Charlie are alive.\n";
+         if (print_shots)
+        {
+            cout << "Aaron intentionally misses his first shot\n";
+            cout << "Both Bob and Charlie are alive.\n";
+        }
     }
     else
         Aaron_shoots1(B_alive, C_alive);
